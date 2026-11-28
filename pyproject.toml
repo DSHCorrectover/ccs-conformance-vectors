@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ccs-conformance-checker"
-version = "1.4.0"
+version = "1.4.3"
 description = "Independent conformance checker for CCS (Correctover Conformance Shape) receipts — zero CCS code imports"
 readme = "README.md"
 license = "MIT"

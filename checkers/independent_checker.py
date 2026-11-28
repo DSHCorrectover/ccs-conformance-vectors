@@ -750,11 +750,21 @@ def verify_manifest(vectors_dir: Path) -> tuple[bool, list[str]]:
             pinned = {e["path"]: e["sha256"] for e in pinned}
         else:
             return False, ["manifest 'files' is neither a path->digest map nor a list of {path, sha256} entries"]
+    # Nested digest records ({"sha256": ..., "bytes": ...}) are admitted
+    # alongside plain path->digest entries; vectors/detached-sig-v1 ships the
+    # richer form, every other suite ships plain digests.
+    pinned = {
+        rel: (rec.get("sha256") if isinstance(rec, dict) else rec)
+        for rel, rec in pinned.items()
+    }
     # Forward direction: every pinned member exists and matches its digest.
     for rel_path, expected_hash in pinned.items():
         fpath = vectors_dir / rel_path
         if not fpath.exists():
             errors.append(f"missing file: {rel_path}")
+            continue
+        if not isinstance(expected_hash, str):
+            errors.append(f"malformed digest for: {rel_path}")
             continue
         actual = hashlib.sha256(fpath.read_bytes()).hexdigest()
         if actual != expected_hash:
@@ -869,10 +879,11 @@ def verify_receipt(receipt_path: Path, case_dir: Path) -> dict:
 def _verify_detached_signature(receipt, receipt_path, case_dir, result):
     """Detached-companion verification (2026-11-07).
 
-    External review (Lars, MoltyCel — 2026-10 run + 2026-11-07 email) showed the
-    checker never opens the detached ``signature.sig`` file shipped with each
-    case: a corrupted or replaced detached file went unnoticed as long as the
-    embedded ``receipt.json`` signature field verified. Two checks close this:
+    External review (Lars, MoltyCel — 2026-10 run + 2026-11-07 email) found that
+    the pre-2026-11-07 checker never opened the detached ``signature.sig`` file
+    shipped with each case: a corrupted or replaced detached file went unnoticed
+    as long as the embedded ``receipt.json`` signature field verified. Two checks
+    close this gap (shipped 2026-11-07; see README "External-review fixes"):
 
     1. ``signature:detached-file-match`` — the detached file must be
        byte-identical to the embedded signature (they attest the same bytes).
