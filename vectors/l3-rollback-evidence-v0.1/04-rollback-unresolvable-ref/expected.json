@@ -1,0 +1,14 @@
+{
+  "verdict": "valid",
+  "checks": [
+    "structure:l3r-fields",
+    "signature:ed25519-valid",
+    "binding:target-receipt-ref-matches",
+    "failclosed:rollback-tx-ref-present"
+  ],
+  "provider_resolution": {
+    "offline_verdict": "valid",
+    "online_verdict": "indeterminate",
+    "note": "rollback_tx_ref is well-formed and nonempty, but resolves to no provider record. The offline fixture layer cannot express provider resolution; the indeterminate verdict is produced when a verifier resolves the reference against the provider and finds no record. Rejection reason at that layer is 'unresolvable record' (VAR/1 annex vocabulary), NOT an integrity failure: signature, structure and target binding all pass."
+  }
+}

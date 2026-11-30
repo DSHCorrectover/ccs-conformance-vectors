@@ -1,7 +1,7 @@
 {
   "version": "l3-rollback-evidence-v0.1",
   "generated_by": "generate_l3_rollback_vectors.py \u2014 2026-11-07, Correctover",
-  "description": "Linked rollback-evidence receipt extension (L3-R): binding + fail-closed tx-ref semantics; deterministic key derivation shared with v1.4.0 corpus",
+  "description": "Linked rollback-evidence receipt extension (L3-R): binding + fail-closed tx-ref semantics; deterministic key derivation shared with v1.4.0 corpus; v0.1.1 adds 04-rollback-unresolvable-ref (Iman Schrock request 2026-11-24): signed, well-formed nonempty rollback_tx_ref with no provider record \u2014 offline verdict valid, provider-resolution verdict indeterminate ('unresolvable record', VAR/1 annex vocabulary)",
   "public_key_b64": "ndAkiPndnKQ7hLAMOQBu4BE79y0BM3NA0diA0YDB2cI=",
   "signing_algorithm": "Ed25519",
   "canonicalization": "JCS (RFC 8785)",
@@ -21,6 +21,11 @@
     "03-rollback-no-tx-ref/signature.sig": "a9d933071e1aea12da491a50254fbdba64a2bd852e9580a18db090e2c5dd5938",
     "03-rollback-no-tx-ref/signing-input.jcs": "8b81fc12ac23a3c289548a3ffa541bd4b1f45d391bdf71d8a475fc71b5b2b683",
     "03-rollback-no-tx-ref/target-receipt.json": "131ef93b15754a340e0d68530c266f6fd18abdaa64e6f4140fe7416421ce834b",
-    "README.md": "bcb42af3577181fb2e0a34c2a33628d22d981022f7629e5f337554c34cdfdc63"
+    "README.md": "69234f45092721a7599f4243a0afca2da3be9bc77036b7b5b40197d64a7af3f3",
+    "04-rollback-unresolvable-ref/expected.json": "ee4188659212d1548ca047b46c036db3a52a7f19a0bb994c82c88fe516da5cfb",
+    "04-rollback-unresolvable-ref/receipt.json": "e70f1c085ea2426c01f08a010f269db9a8c300271f57562c3b73372a49d749a1",
+    "04-rollback-unresolvable-ref/signature.sig": "8bd8a2b84ed61bd19e6e09765d6f379452215669b6ebd0ca6c1748924ad0b3f6",
+    "04-rollback-unresolvable-ref/signing-input.jcs": "39f26238149303942aacbfc57de58bfc0afa12f28545932b3171f6ed941adf59",
+    "04-rollback-unresolvable-ref/target-receipt.json": "131ef93b15754a340e0d68530c266f6fd18abdaa64e6f4140fe7416421ce834b"
   }
 }
