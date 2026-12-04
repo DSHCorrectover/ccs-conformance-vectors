@@ -24,3 +24,22 @@ Verify: `python checkers/independent_checker.py vectors/l3-rollback-evidence-v0.
 
 Design notes: `fusion/ccs-扩展设计-回滚证据与归因标签-20261107` (internal).
 CC0 for vectors. Test-only key — not a production trust anchor.
+
+## provider-pins/ (added 2026-12-04, cross-run inputs with Emilia Protocol)
+
+Two Ed25519-signed pinned provider responses, frozen before either side runs —
+the cross-run tests inputs, not infrastructure:
+
+- `pin-1-case01-matching-reversal.json` — reference matches `01-rollback-valid`;
+  provider record matches the operation and states the reversal completed.
+  Expected cross-run outcome: **REVERSED** (confirmed reversal).
+- `pin-2-case04-nil-lookup.json` — reference matches `04-rollback-unresolvable-ref`;
+  dated lookup with no record. Expected outcome: **INDETERMINATE (not found)**,
+  explicit; both cases still pass offline receipt checks.
+
+Each pin ships: provider identifier, lookup request, raw response (canonical
+JSON string), SHA-256 of the raw response bytes, capture timestamp, expected
+outcome, and an Ed25519 signature over the canonical JSON (JCS) excluding the
+signature field. Key derivation is identical to the corpus deterministic seed —
+verifiers check pins with the already-published manifest public key, no new
+trust anchor. Responses are pinned, never fetched live during the run.

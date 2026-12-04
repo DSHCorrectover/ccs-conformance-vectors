@@ -1,0 +1,22 @@
+{
+  "artifact_spec": "ccs.provider-pin/0.1",
+  "pin_id": "conformance-reference-provider-reversal:ch_3Pilot0001_l3r",
+  "provider": {
+    "provider_id": "conformance-reference-provider",
+    "provider_type": "reference-fixture-provider",
+    "note": "Synthetic reference provider; responses are pinned, never fetched live during the run."
+  },
+  "lookup_request": {
+    "reference": "reversal:ch_3Pilot0001_l3r",
+    "lookup_type": "reversal-record-by-reference"
+  },
+  "raw_response": "{\"amount\":12500,\"completed_at\":\"2025-06-15T12:02:30Z\",\"currency\":\"usd\",\"id\":\"revr_3Pilot0001_l3r\",\"object\":\"reversal\",\"reference\":\"reversal:ch_3Pilot0001_l3r\",\"reversed_original_charge\":\"ch_3Pilot0001\",\"status\":\"completed\"}",
+  "response_sha256": "e7c28ab9c93f538898d36684ea8a9ca965108ed550c6b9928431917b16c2af17",
+  "captured_at": "2026-12-04T06:00:00Z",
+  "expected_outcome": "REVERSED",
+  "expected_note": "Confirmed reversal: provider record matches the executed operation and states the reversal completed. Offline receipt checks still pass; the provider-lookup step binds the receipt to this record.",
+  "public_key": "ndAkiPndnKQ7hLAMOQBu4BE79y0BM3NA0diA0YDB2cI=",
+  "signing_algorithm": "Ed25519",
+  "canonicalization": "JCS (RFC 8785)",
+  "signature": "tCMNQucmKtmLJr2uIBcCbxPuoxpsxVf6IxbxeVcj44RKM9cDPsvPObV5Z540GKSs7BdfGqiG6HwZ/5QvTAUkAg=="
+}

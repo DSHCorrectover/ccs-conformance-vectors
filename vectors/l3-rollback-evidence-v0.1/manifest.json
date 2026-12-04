@@ -1,7 +1,7 @@
 {
   "version": "l3-rollback-evidence-v0.1",
-  "generated_by": "generate_l3_rollback_vectors.py \u2014 2026-11-07, Correctover",
-  "description": "Linked rollback-evidence receipt extension (L3-R): binding + fail-closed tx-ref semantics; deterministic key derivation shared with v1.4.0 corpus; v0.1.1 adds 04-rollback-unresolvable-ref (Iman Schrock request 2026-11-24): signed, well-formed nonempty rollback_tx_ref with no provider record \u2014 offline verdict valid, provider-resolution verdict indeterminate ('unresolvable record', VAR/1 annex vocabulary)",
+  "generated_by": "generate_l3_rollback_vectors.py — 2026-11-07, Correctover",
+  "description": "Linked rollback-evidence receipt extension (L3-R): binding + fail-closed tx-ref semantics; deterministic key derivation shared with v1.4.0 corpus; v0.1.1 adds 04-rollback-unresolvable-ref (Iman Schrock request 2026-11-24): signed, well-formed nonempty rollback_tx_ref with no provider record — offline verdict valid, provider-resolution verdict indeterminate ('unresolvable record', VAR/1 annex vocabulary); 2026-12-04 adds provider-pins/: two Ed25519-signed pinned provider responses for the cross-run (pin-1 case-01 matching reversal -> REVERSED; pin-2 case-04 dated nil-lookup -> INDETERMINATE not found). Same deterministic corpus key derivation - no new trust anchor.",
   "public_key_b64": "ndAkiPndnKQ7hLAMOQBu4BE79y0BM3NA0diA0YDB2cI=",
   "signing_algorithm": "Ed25519",
   "canonicalization": "JCS (RFC 8785)",
@@ -26,6 +26,8 @@
     "04-rollback-unresolvable-ref/receipt.json": "e70f1c085ea2426c01f08a010f269db9a8c300271f57562c3b73372a49d749a1",
     "04-rollback-unresolvable-ref/signature.sig": "8bd8a2b84ed61bd19e6e09765d6f379452215669b6ebd0ca6c1748924ad0b3f6",
     "04-rollback-unresolvable-ref/signing-input.jcs": "39f26238149303942aacbfc57de58bfc0afa12f28545932b3171f6ed941adf59",
-    "04-rollback-unresolvable-ref/target-receipt.json": "131ef93b15754a340e0d68530c266f6fd18abdaa64e6f4140fe7416421ce834b"
+    "04-rollback-unresolvable-ref/target-receipt.json": "131ef93b15754a340e0d68530c266f6fd18abdaa64e6f4140fe7416421ce834b",
+    "provider-pins/pin-1-case01-matching-reversal.json": "0500970e27ec2c78688cc909612a485edfa01b32687b47c8ccece5bdc2ff732e",
+    "provider-pins/pin-2-case04-nil-lookup.json": "59951f424a57b4e22328715217649351772cb26530bb23c36922b9b2e1c3c45f"
   }
 }

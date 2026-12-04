@@ -1,0 +1,22 @@
+{
+  "artifact_spec": "ccs.provider-pin/0.1",
+  "pin_id": "conformance-reference-provider-reversal:ch_3Pilot0001_l3r_unresolvable",
+  "provider": {
+    "provider_id": "conformance-reference-provider",
+    "provider_type": "reference-fixture-provider",
+    "note": "Synthetic reference provider; responses are pinned, never fetched live during the run."
+  },
+  "lookup_request": {
+    "reference": "reversal:ch_3Pilot0001_l3r_unresolvable",
+    "lookup_type": "reversal-record-by-reference"
+  },
+  "raw_response": "{\"endpoint\":\"/v1/reversals/lookup\",\"lookup_timestamp\":\"2026-12-04T06:00:00Z\",\"object\":\"lookup\",\"reference\":\"reversal:ch_3Pilot0001_l3r_unresolvable\",\"result\":\"no_record\"}",
+  "response_sha256": "86979a26af1c3b16da04db5b7ae0d5a6cd5f552f1c5282b1c5edefd4d1d3fc60",
+  "captured_at": "2026-12-04T06:00:00Z",
+  "expected_outcome": "INDETERMINATE (not found)",
+  "expected_note": "Dated lookup with no record: signature and binding checks still pass, verdict stays indeterminate because the effect side cannot be confirmed either way. Indeterminate is explicit, not omitted.",
+  "public_key": "ndAkiPndnKQ7hLAMOQBu4BE79y0BM3NA0diA0YDB2cI=",
+  "signing_algorithm": "Ed25519",
+  "canonicalization": "JCS (RFC 8785)",
+  "signature": "0uDO8FBbZkn/4C1TJwPPnGilhT7+gQzsea7oNDTW/ZrIrxyhj29O2D5inmVfAbXdgHboBT66UWkTG5Fo28atAQ=="
+}
