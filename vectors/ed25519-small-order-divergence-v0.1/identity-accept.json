@@ -1,0 +1,10 @@
+{
+  "pk_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+  "sig_hex": "436eb5eb6be7dff60249decd6528d7e27dbb244cc9f6a8efb3acebe8c84e3163d202964900000000000000000000000000000000000000000000000000000004",
+  "msg": "arbitrary receipt forged without any secret",
+  "impl_results": {
+    "tweetnacl-1.4.0": "ACCEPT",
+    "pyca-cryptography": "ACCEPT"
+  },
+  "expected_verifier_result": "FAIL (forged without any secret; R=S\u00b7B zero-secret shape, RFC8032 strict verifiers must reject small-order pk)"
+}

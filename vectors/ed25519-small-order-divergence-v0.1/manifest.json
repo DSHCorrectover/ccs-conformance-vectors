@@ -1,0 +1,19 @@
+{
+  "variant": "ed25519-small-order-divergence-v0.1",
+  "description": "Ed25519 small-order pk divergence vectors. Zero-secret forged signature (S=(2^250+1234567890) mod l, R=S\u00b7B) against small-order public keys. Fresh repro 2026-12-18 (research/small-order run-all.sh, REPRO-REPORT.md): tweetnacl ACCEPTs identity-pk, pyca-cryptography ACCEPTs identity-pk, both reject order2. Source finding: Zenodo DOI 10.5281/zenodo.17281509 (small-order forgery matrix, 2026-11-11).",
+  "added": "2026-12-18",
+  "expected_results": {
+    "identity-accept.json": "FAIL",
+    "order2-reject.json": "PASS"
+  },
+  "files": {
+    "identity-accept.json": {
+      "sha256": "155ca1e6e418811d9acde5b928b1417da76d89d6e30a7947731806287247142b",
+      "bytes": 524
+    },
+    "order2-reject.json": {
+      "sha256": "c3d396183d8862f4b7c7d4b31eeefadc36c43b1fc8bc7c5cd6a65e8a9faf7a41",
+      "bytes": 449
+    }
+  }
+}
