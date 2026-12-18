@@ -1,0 +1,23 @@
+{
+ "spec": "correctover-ccs/1.0",
+ "type": "dataset-integrity-receipt",
+ "generated_at": "2026-12-18T00:00:00.000Z",
+ "subject": {
+  "dataset": "forged-demo",
+  "version": "0",
+  "ecosystem": "npm"
+ },
+ "integrity": {
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "packages": 1,
+  "scanned": 1
+ },
+ "verification": {
+  "algorithm": "Ed25519",
+  "public_key_fingerprint": "sha256:0dc162d589939b486789ed7ee2dca36a",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAlbgXUlCdBSR4GzWUcM9aWKok8F0HqKphCdzBFQYePME=\n-----END PUBLIC KEY-----\n",
+  "how_to_verify": "node verify-receipt.mjs <this-file>"
+ },
+ "signature": "p+ipu9o6+suHfqsxiOSDyWsszLDMgj9wTvYr1l6prG6U2+wssgTko8Ass9HF/z9yMkPvX3Co4LC1O4pk77nnBg==",
+ "signed_payload": "{\"forged\":true,\"note\":\"attacker-crafted self-consistent receipt, negative-control test vector\"}"
+}

@@ -1,0 +1,11 @@
+{
+  "version": "key-anchoring-v0.1",
+  "description": "Caller-pinned trust anchor negative control (x402 #4127 comment 7814062849 class failure); forged self-consistent receipt must read PASS-UNPINNED unpinned and FAIL anchor_match:false under the corpus manifest key pin.",
+  "public_key_b64": "ndAkiPndnKQ7hLAMOQBu4BE79y0BM3NA0diA0YDB2cI=",
+  "signing_algorithm": "Ed25519",
+  "canonicalization": "JCS (RFC 8785)",
+  "files": {
+    "README.md": "811f6cc16c5b894c1ac9e61ac1f2c21a17532c0eecf788b4d7b4f21e606fa0ed",
+    "forged-self-consistent-receipt.json": "8952b143130c571607c6d253bd55ddf32d1c01218892961d76aa8472f71c4b31"
+  }
+}
