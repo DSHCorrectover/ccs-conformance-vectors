@@ -1,0 +1,37 @@
+{
+ "lib": "@noble/post-quantum 0.8.0",
+ "api_note": "sign(msg, sk) / verify(sig, msg, pk) — opposite arg orders vs dilithium-py",
+ "vectors": [
+  {
+   "case": "pk_short",
+   "result": "EXC",
+   "err": "\"publicKey\" expected Uint8Array of length 1952, got length=1951"
+  },
+  {
+   "case": "pk_long",
+   "result": "EXC",
+   "err": "\"publicKey\" expected Uint8Array of length 1952, got length=1953"
+  },
+  {
+   "case": "sig_short",
+   "result": "EXC",
+   "err": "\"signature\" expected Uint8Array of length 3309, got length=3308"
+  },
+  {
+   "case": "sig_long",
+   "result": "EXC",
+   "err": "\"signature\" expected Uint8Array of length 3309, got length=3310"
+  },
+  {
+   "case": "sig_bitflip_mid",
+   "result": "REJECT",
+   "err": null
+  }
+ ],
+ "baseline": {
+  "verify_ok": true,
+  "pk_len": 1952,
+  "sig_len": 3309,
+  "sk_len": 4032
+ }
+}
