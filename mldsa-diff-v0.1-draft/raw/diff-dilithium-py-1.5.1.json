@@ -1,0 +1,37 @@
+{
+ "lib": "dilithium-py 1.5.1 (pure python)",
+ "vectors": [
+  {
+   "case": "pk_short",
+   "result": "EXC",
+   "err": "ValueError: PK packed bytes is of the wrong length"
+  },
+  {
+   "case": "pk_long",
+   "result": "EXC",
+   "err": "ValueError: PK packed bytes is of the wrong length"
+  },
+  {
+   "case": "sig_short",
+   "result": "REJECT",
+   "err": null
+  },
+  {
+   "case": "sig_long",
+   "result": "REJECT",
+   "err": null
+  },
+  {
+   "case": "sig_bitflip_mid",
+   "result": "REJECT",
+   "err": null
+  }
+ ],
+ "baseline": {
+  "verify_ok": true,
+  "pk_len": 1952,
+  "sig_len": 3309,
+  "sk_len": 4032
+ },
+ "verify_return_type": "<class 'bool'>"
+}
