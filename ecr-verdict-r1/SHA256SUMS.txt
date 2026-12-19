@@ -19,3 +19,4 @@ b93011b0178a012d4b8f6e91df0bedd7dccd487469b409c24d2a517b3d58b791  s3-shadow-100.
 a6185ee6ef3f9ae5513bf0a56a67d24370d79032bb2d80d55caeb741b40bb6fa  theta-curve.json
 80ebea59ee05896bed62a60231dd277766d8ebc6752b8a41a5989b72333d0f53  ccs-conformance-vectors/ecr-verdict-r1/mapping-baseline-v2.json
 2b1a6ec91a0a4f44f7283efacca3564bcbab34e2af6c469a012860c1950e2cc3  ccs-conformance-vectors/ecr-verdict-r1/mapping-baseline-v2.json
+31bb55b909d99428fda0836dbb3830b1687f0f735c9f2a512fd7b921874dbe3e  ccs-conformance-vectors/ecr-verdict-r1/TECH-PATCH-20261219.md
