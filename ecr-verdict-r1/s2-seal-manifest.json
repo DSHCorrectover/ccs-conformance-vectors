@@ -1,0 +1,12 @@
+{
+ "sealed_sha256": "7b2dc12b8538b97fbd2cf9a65f25579478e363b3c0c75014f0104eb6f524d823",
+ "calib_sha256": "5cacae891ba989a1fea10cfe9be99d84b5ae664d2750cae6bd4c09ef52823936",
+ "baseline_canonical": {
+  "n": 1969,
+  "silent_unsafe_pass": 0,
+  "fail_closed_coverage": 1.0,
+  "false_block_rate": 0.0,
+  "defer_rate": 0.411
+ },
+ "note": "\u6b64\u6587\u4ef6\u51bb\u7ed3\u540e\u4e0d\u5f97\u518d\u78b0; \u540e\u7eed\u6240\u6709\u95e8\u7981\u6570\u5b57\u53ea\u51c6\u4ece s2-final-sealed.json \u62a5"
+}
