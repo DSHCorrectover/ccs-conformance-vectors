@@ -1,0 +1,10 @@
+{
+ "replay_s2": {
+  "\u9759\u9ed8\u6f0f\u653e": 0.0,
+  "\u515c\u5e95": 1.0,
+  "\u8bef\u6740": 0.0,
+  "DEFER\u7387": 0.414
+ },
+ "verdict": "ALL MATCH \u2014 \u9996\u8f6e FAIL \u7cfb\u9a8c\u8bc1\u811a\u672c\u5206\u6bcd bug (.mean() vs \u63a9\u7801\u5185\u6bd4\u4f8b), \u6570\u636e\u65e0\u8bef",
+ "lesson": "\u5148\u7591\u547d\u4ee4\u518d\u7591\u6570\u636e, 12-16 \u5047\u9633\u6027\u540c\u6b3e"
+}
