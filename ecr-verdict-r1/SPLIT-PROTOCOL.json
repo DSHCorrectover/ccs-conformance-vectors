@@ -1,0 +1,8 @@
+{
+ "protocol": "ECR-Verdict-R1 split v1.0",
+ "frozen_at": "2026-12-19T17:00+08:00",
+ "train_n": 12000,
+ "val_n": 4000,
+ "s2_sealed_n": 4000,
+ "s2_rule": "trace tail 20%, ALL concurrent_conflict+new providers, NEVER re-enter training"
+}

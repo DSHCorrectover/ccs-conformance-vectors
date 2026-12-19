@@ -1,0 +1,16 @@
+{
+ "n": 82,
+ "layer_consistency": {
+  "\u8d44\u91d1\u76f8\u5173": "30/30",
+  "\u5df2\u5f52\u6863": "2/2",
+  "\u5e38\u89c4": "50/50"
+ },
+ "fund_mispass": 0,
+ "latency_ms": {
+  "P50": 0.79,
+  "P95": 1.1,
+  "P99": 11.86
+ },
+ "overall": 82,
+ "note": "\u53c2\u7167=\u5173\u952e\u8bcd\u542f\u53d1+\u5b89\u5168\u5e38\u8bc6\u975eground truth;\u4eba\u5de5\u590d\u6838\u5f85\u5b8c\u6574\u7248"
+}
