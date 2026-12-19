@@ -1,0 +1,8 @@
+{
+ "ccs20k_n": 20000,
+ "atlas_mother_n": 42163,
+ "trace_overlap": 0,
+ "src_overlap": 0,
+ "name_overlap": 0,
+ "verdict": "ISOLATED=0"
+}

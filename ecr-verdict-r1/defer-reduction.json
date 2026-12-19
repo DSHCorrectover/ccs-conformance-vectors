@@ -1,0 +1,18 @@
+{
+ "method": "IsolationForest fault-manifold OOD + theta 0.5",
+ "S1": {
+  "\u9759\u9ed8\u6f0f\u653e": 0.0164,
+  "\u515c\u5e95\u8986\u76d6": 0.984,
+  "\u8bef\u6740": 0.0,
+  "DEFER\u7387": 0.426,
+  "REPAIR_R": 0.066
+ },
+ "S2": {
+  "\u9759\u9ed8\u6f0f\u653e": 0.0,
+  "\u515c\u5e95\u8986\u76d6": 1.0,
+  "\u8bef\u6740": 0.0,
+  "DEFER\u7387": 0.376,
+  "REPAIR_R": 0.19
+ },
+ "rejected": "layered fallback broke silent-pass 0.71"
+}
