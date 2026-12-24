@@ -51,4 +51,45 @@ All runs 2026-12-24. Vocabulary: PASS-UNPINNED = VERIFIED, pinned PASS = ACCEPTE
   unrelated party. Xinghua's half (three-run replay through the LGD lab) is the
   second reading; each reading checks the other before the 5 January freeze.
 
+**Raw run log — cases 7 & 8 (closing the weakest cell)**
+
+Xinghua's receiver-side reading (12-24) named cases 7/8 as the weakest cells:
+"the receipts are summaries rather than raw per-case output." Below is the
+verbatim stdout of the same command, per-case lines included. Environment:
+Python 3.12.14, Linux 5.10.134 (sandbox), run 2026-12-24T12:24:25Z @ commit
+053b44a, exit code 0.
+
+```text
+✓ Manifest verified (l3-rollback-evidence-v0.1/manifest.json)
+
+✓ PASS  01-rollback-valid
+         Expected: valid
+
+✓ PASS  02-rollback-unbound
+         Expected: invalid — target receipt binding failed
+         ✗ receipt.json: binding:target-receipt-ref — target binding mismatch: declared sha256:00000000000000000… computed sha256:2e107149315a2b7cc…
+
+✓ PASS  03-rollback-no-tx-ref
+         Expected: invalid — unverifiable rollback claim: executed decision without rollback_tx_ref
+         ✗ receipt.json: failclosed:rollback-tx-ref — unverifiable rollback claim: executed decision without rollback_tx_ref
+
+✓ PASS  04-rollback-unresolvable-ref
+         Expected: valid
+
+============================================================
+Checks: 22/24 passed
+Cases:  4/4 matched expected outcome
+Receipts verified: 4/4 admitted by manifest
+
+✓ ALL VECTORS PASSED
+```
+
+Reading notes on the raw lines: "✓ PASS" is the *case* verdict (observed
+outcome matched the expected outcome); the `✗` lines under 02/03 are the
+*observation* rows that make the expected `invalid` come true — check names
+verbatim (`binding:target-receipt-ref`, `failclosed:rollback-tx-ref`), with the
+declared-vs-computed hash pair in 02 shown in full. This is the
+observation/verdict split in the checker's own output: the case-level PASS and
+the check-level failure are different lines, neither replaces the other.
+
 — Guigui Wang | Correctover
