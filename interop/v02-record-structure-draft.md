@@ -71,10 +71,26 @@ C-1 的两检查不覆盖「被测对象事后改变」：record 写下时没人
 coreguard-global/CoreGuard docs/VAR1-REFERENCE-TRUST-AND-DECISIONS.md），
 且独立于 C-2 的 instrument-version：C-2 是仪器代际，本条是被测对象的时间有效性。
 
+## Qualifier family（Xinghua Zhao, 2026-12-24，receiver-side reading）
+
+两检查是 observations；receiver 拿它们做什么=独立 verdict cells。qualifier 一族两成员：
+
+- **caller-anchor**（receiver 侧）：pinned-with-reference / unpinned / unavailable
+- **subject-version**（subject 侧）：带 valid-until（接上 Francesco open point）
+
+**优先级序（collision 时）**：refuse > not evaluable > stale > conditional（各自命名条件）> allow。
+（Xinghua 的八 case mapping——crash/expected-fail/broken signature/changed agent 等——为 worked
+example，署名归 Xinghua；他自声明未重跑我方 verifier、mapping 由他自辩。）
+
+**落地同构（Yasha Khandelwal / agent-memory-integrity 1.4，commit 8c1101c）**：
+程序型套件已实现同款控制——pinned results sha-256 + 改一字节（值不变）必须 refuse；
+未触碰副本仍 verify；Python 3.11/3.12/3.13 全跑。证明该语义跨套件可移植。
+
 ## 状态
 
 - [x] 三方意见折叠（本稿）
 - [x] Roel label 修正（editor-decision framing，2026-12-24）
 - [x] Francesco open point（time-validity 三字段，2026-12-24）
+- [x] Xinghua qualifier family + 优先级序（2026-12-24）
 - [ ] 列表反对窗口（2026-12-31 前）
 - [ ] criterion-8 会前定稿（2026-01-05 前冻结文本）
