@@ -743,6 +743,17 @@ def verify_manifest(vectors_dir: Path) -> tuple[bool, list[str]]:
     manifest = load_json(manifest_path)
     errors: list[str] = []
     pinned = manifest.get("files", {})
+    if isinstance(pinned, dict):
+        # Two map shapes exist: path->digest-string (v1) and
+        # path->{sha256: ...} entry dicts (v2, e.g. detached-sig-v1).
+        first_val = next(iter(pinned.values()), None)
+        if isinstance(first_val, dict):
+            normalized: dict = {}
+            for path_, entry in pinned.items():
+                if not isinstance(entry, dict) or "sha256" not in entry:
+                    return False, [f"manifest entry {path_!r} is an object without a sha256 field"]
+                normalized[path_] = entry["sha256"]
+            pinned = normalized
     if not isinstance(pinned, dict):
         # Legacy list-of-entries manifests (e.g. vectors/v1.3.0) carry
         # {"path", "sha256"} records rather than a path->digest map.
