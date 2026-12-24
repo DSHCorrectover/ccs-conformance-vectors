@@ -65,3 +65,37 @@ C-1 是 caller-side 条件，版本漂移是 subject-side 时间条件——两�
 - checker 修复=云端 11-28 c5134bc 既有（本沙箱重复发现后 revert，保留了云端版）——
   对跑过程本身即时产生并闭合了一个 C-2 实例，过程可从 git log 复核
 - 未发送：外发（列表帖/1:1）走主人批准链
+
+## F. C-1 replay (added 2026-12-24): three runs, one receipt, caller anchor as the only variable
+
+Same receipt (`deliverables/watchlist-2026-10/dataset-receipt-ccs.json`, Ed25519,
+key fp sha256:34b64b12...), npm ccs-verifier 1.8.1, zero dependencies, Node >= 18.
+All three outputs below are verbatim from this week's own-run:
+
+```
+# Run A — no caller anchor
+$ npx ccs-verifier receipt2.json
+{"file":"receipt2.json","result":"PASS-UNPINNED","detail":"self-consistent only — no caller trust anchor; use --pin sha256:<fp> (from a channel outside this receipt) to assert signer identity","type":"dataset-integrity-receipt","pinned":false,"key_fp":"sha256:34b64b122ae754d371760b3fd18ddff2"}
+exit 0
+
+# Run B — caller pins the matching anchor
+$ npx ccs-verifier --pin sha256:34b64b122ae754d371760b3fd18ddff2 receipt2.json
+{"file":"receipt2.json","result":"PASS","detail":null,"type":"dataset-integrity-receipt","pinned":true,"key_fp":"sha256:34b64b122ae754d371760b3fd18ddff2"}
+exit 0
+
+# Run C — caller pins a wrong anchor (64 a's)
+$ npx ccs-verifier --pin sha256:aaaa...aaaa receipt2.json
+{"file":"receipt2.json","result":"FAIL","detail":{"anchor_match":false,"key_fp":"sha256:34b64b122ae754d371760b3fd18ddff2","reason":"caller-pinned trust anchor does not match receipt key — FAIL even though receipt is internally consistent"}}
+exit 1
+```
+
+Observation: Run C is the sharpest one for v0.1's vocabulary. The receipt is
+internally consistent and its evidence is trustworthy — yet the verdict is
+FAIL, and the failure belongs to the **caller's** anchor, not to the check or
+the subject. Nothing in the per-check record (state/cause/other-verdict/
+discrimination) is about the caller; nothing in the roll-up can distinguish
+"the check failed" from "the caller's anchor failed". A consumer aggregating
+this record with others cannot tell which axis moved.
+
+This is the C-1 mismatch made runnable. Own-run, self-labelled, not a
+third-party replay.
