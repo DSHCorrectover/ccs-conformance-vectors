@@ -1,0 +1,13 @@
+{
+ "canonicalization": "JCS (RFC 8785)",
+ "description": "Signed decision-receipt vector pair (refused/allowed) from BaseGuard402 payTo custody pinning (x402 pre-payment guard); same payTo wallet, sole policy delta = allowed_custody_targets pin. Ed25519 signatures independently verified 2026-12-24 against the provider well-known key.",
+ "files": {
+  "README.md": "c12250b0b60d95bcc414cfa38e91b6d0bad52dc06d44f9de0492bcb104654ea8",
+  "t1-verdict.json": "3eb18f60b503c290c62063f638dfb9d311b78a482d5ea611c7a3068eabc3b01d",
+  "t2-verdict.json": "dac1e53a6e645a8d553aacfdfd3f8693f8a1ce9b3c22defbfd5bc26c98e751fe"
+ },
+ "signer_public_key_hex": "b26ba3d2a5c14b6f5cf2ab25e3fe6212f32eb25e0bda946a48182accda7a8374",
+ "signing_algorithm": "Ed25519 (RFC 8032)",
+ "source_class": "third-party-implementer (attribution: BaseGuard402 / mirkoleesch-ai)",
+ "version": "x402-payto-custody-verdicts-v0.1"
+}

@@ -1,0 +1,78 @@
+{
+ "captured_at": "2026-12-24T08:11:54+00:00",
+ "decision": "refused",
+ "decision_receipt": {
+  "canonical_scheme": "jcs-rfc8785",
+  "key_discovery_url": "https://x402.baseguard402.xyz/.well-known/x402-decision-key.json",
+  "payload": {
+   "amount_usdc": "0.005",
+   "checked_pay_to": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b",
+   "decision": "refused",
+   "effective_policy_action": "block",
+   "execution_mode": "trial_cached_sample",
+   "intent_hash": null,
+   "issued_at": "2026-12-24T08:11:54+00:00",
+   "mandate_id": null,
+   "network": "eip155:8453",
+   "pay_to_custody": {
+    "address": "0x811b8434b8365b48373a4620c1b9c8436ea9833b",
+    "block_number": 74547695,
+    "code_sha256": "e2b8058ebac7d6b7f1496596a6508894891adab1c1ef9712a4a5d50ff32e5267",
+    "delegate_or_implementation": "0x7702cb554e6bfb442cb743a7df23154544a7176c",
+    "is_mutable_custody": true,
+    "kind": "eip7702_delegated",
+    "network": "eip155:8453"
+   },
+   "policy_digest": "048d1ce582ef60ea7e7b77819fe165558ccfd48463e913d0a8a4af47e7f12f3a",
+   "policy_id": "custody-demo-v1",
+   "reason_codes": [
+    "MUTABLE_PAYTO_CUSTODY_DISALLOWED"
+   ],
+   "requirement_digest": "360aec649e835aa6516e3f6a3f2ec6ff29d8ead80d023774970a64af2197192b",
+   "url": "https://x402.baseguard402.xyz/api/v1/kyb-check",
+   "version": "x402-decision-v1"
+  },
+  "payload_digest": "821a762a33fc5d7cee1620bdbb9ac7bcf4d48db5518e6a19a2c203e079660589",
+  "public_key_spki_der_base64": "MCowBQYDK2VwAyEAsmuj0qXBS29c8qsl4/5iEvMusl4L2pRqSBgqzNp6g3Q=",
+  "signature": "549be5faa9deb91a5eb58c26f5d3e483564a4ab482236c7bc130dc7ef6649e4829942f22c5defad4ab2c7fcc9bc44e207f60b50ea9a1dcddd9b9a2f89393d102",
+  "signature_scheme": "ed25519-rfc8032",
+  "signer_public_key": "b26ba3d2a5c14b6f5cf2ab25e3fe6212f32eb25e0bda946a48182accda7a8374"
+ },
+ "pay_to_custody": {
+  "address": "0x811b8434b8365b48373a4620c1b9c8436ea9833b",
+  "block_number": 74547695,
+  "bytecode_bytes": 23,
+  "code_sha256": "e2b8058ebac7d6b7f1496596a6508894891adab1c1ef9712a4a5d50ff32e5267",
+  "delegate_or_implementation": "0x7702cb554e6bfb442cb743a7df23154544a7176c",
+  "is_mutable_custody": true,
+  "kind": "eip7702_delegated",
+  "network": "eip155:8453"
+ },
+ "policy": {
+  "allowed_custody_targets": null,
+  "allowed_hosts": null,
+  "allowed_networks": null,
+  "allowed_payees": null,
+  "allowed_rails": null,
+  "blocked_payees": null,
+  "disallow_mutable_payto_custody": true,
+  "four_eyes_above_usdc": null,
+  "human_signature": null,
+  "intent_hash": null,
+  "mandate_id": null,
+  "max_amount_usdc": null,
+  "max_dns_label_distance": null,
+  "policy_id": "custody-demo-v1",
+  "require_verified_payto": true,
+  "step_up_approved": false,
+  "valid_from": null,
+  "valid_until": null
+ },
+ "source": {
+  "endpoint": "POST https://x402.baseguard402.xyz/api/v1/trial",
+  "our_review_comment": "coinbase/agentkit issue #1748 (comment 8026424785)",
+  "provider": "BaseGuard402 (mirkoleesch-ai/baseguard402-mcp)",
+  "upstream_discussion": "coinbase/agentkit issue #1748 (comment 8026316797)"
+ },
+ "vector_id": "x402-payto-custody-t1"
+}
