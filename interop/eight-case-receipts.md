@@ -15,13 +15,13 @@ All runs 2026-12-24. Vocabulary: PASS-UNPINNED = VERIFIED, pinned PASS = ACCEPTE
 | # | case shape (receiver-side reading) | command (fresh clone) | verbatim receipt |
 |---|---|---|---|
 | 1 | no caller anchor (unavailable/unpinned) | `npx ccs-verifier@1.8.1 vectors/key-anchoring-v0.1/forged-self-consistent-receipt.json` | `{"result":"PASS-UNPINNED","detail":"self-consistent only — no caller trust anchor; use --pin sha256:<fp> …","pinned":false,"key_fp":"sha256:0dc162d589939b486789ed7ee2dca36a"}` |
-| 2 | pinned matching anchor | `npx ccs-verifier@1.8.1 --pin sha256:0dc162d589939b486789ed7ee2dca36a vectors/key-anchoring-v0.1/forged-self-consistent-receipt.json` | `{"result":"PASS","pinned":true,"key_fp":"sha256:0dc162d589939b486789ed7ee2dca36a"}` |
+| 2 | pinned matching anchor (genuine receipt) | `npx ccs-verifier@1.8.1 --pin sha256:34b64b122ae754d371760b3fd18ddff2 vectors/genuine-allow-v0.1/dataset-receipt-ccs.json` | `{"result":"PASS","pinned":true,"key_fp":"sha256:34b64b122ae754d371760b3fd18ddff2"}` |
 | 3 | pinned wrong anchor | `npx ccs-verifier@1.8.1 --pin sha256:34b64b122ae754d371760b3fd18ddff2 vectors/key-anchoring-v0.1/forged-self-consistent-receipt.json` | `{"result":"FAIL","detail":{"anchor_match":false,"key_fp":"sha256:0dc162d589939b486789ed7ee2dca36a","reason":"caller-pinned trust anchor does not match receipt key — FAIL even though receipt is internally consistent"}}` |
 | 4 | broken signature (1-byte flip) | tamper `signature` byte in the case-1 fixture, then `npx ccs-verifier@1.8.1 /tmp/ccs-tampered.json` | `{"result":"FAIL","detail":{"key_property":{"ok":true,"reason":"prime-order-coset"},"signature":false,"fingerprint":true,"fields":true}}` |
 | 5 | checker input crash (malformed JSON) | `npx ccs-verifier@1.8.1 /tmp/garbage.json` | `{"result":"ERROR","detail":"Unexpected token 'o', … is not valid JSON"}` — named cause, never a silent pass (C-2: crash retains a cause) |
 | 6 | foreign schema (cross-tool input) | `npx ccs-verifier@1.8.1 /tmp/foreign.json` | `{"result":"NOT_APPLICABLE","detail":{"schema_detected":"unknown","reason":"no correctover-ccs/1.0 verification member … — this verifier only judges correctover-ccs receipts; cross-schema inputs are recorded, not failed"}}` |
 | 7 | expected-fail / red-by-design control | `python3 ccs_conformance_checker.py vectors/l3-rollback-evidence-v0.1` | `Cases: 4/4 matched expected outcome · Receipts verified: 4/4 admitted by manifest · Checks: 22/24 passed · ALL VECTORS PASSED` |
-| 8 | stale / record-property with refs | `python3 ccs_conformance_checker.py vectors/l3-rollback-evidence-v0.1` (cases 02-unbound, 03-no-tx-ref, 04-unresolvable-ref) | per-case expected outcomes matched — valid_until/pointer semantics carried as record properties (see [l3-rollback-evidence-v0.1](../vectors/l3-rollback-evidence-v0.1/)) |
+| 8 | reference-integrity family (not staleness) | `python3 ccs_conformance_checker.py vectors/l3-rollback-evidence-v0.1` (cases 02-unbound, 03-no-tx-ref, 04-unresolvable-ref) | per-case expected outcomes matched — wrong/missing/unresolvable refs; these are reference problems (the expected results do not test age), per Roel's 12-24 review. Staleness mapping remains **proposed until an age-dependent fixture exists** |
 
 **Mapping notes (honest boundaries)**
 
@@ -37,6 +37,15 @@ All runs 2026-12-24. Vocabulary: PASS-UNPINNED = VERIFIED, pinned PASS = ACCEPTE
 - The 22/24 in case 7: the two non-passed checks are the mustfail legacy
   inventory cases outside the CCS schema population (recorded
   NOT_APPLICABLE per case 6's rule) — counted, not hidden.
+- **Roel's three review points (12-24) folded**: case 2 replaced with a genuine
+  corpus-key-signed receipt ([genuine-allow-v0.1](../vectors/genuine-allow-v0.1/)) —
+  the original forged-self-pinned run is kept as an appendix note only (pin
+  mechanics demonstrated, never trust); case 8 relabeled reference-integrity
+  (staleness mapping now explicitly proposed-until-fixture); the combined
+  stale+wrong-anchor case cannot run yet because the current verifier has no
+  age dimension — it becomes a **required acceptance fixture for the v0.2
+  valid_until implementation**, converting Roel's point 3 into a testable
+  criterion rather than an assertion.
 - All runs are own-run (self-reported per the criterion-8 discipline); the
   fixtures, commands and manifest locks above are public and re-runnable by an
   unrelated party. Xinghua's half (three-run replay through the LGD lab) is the
