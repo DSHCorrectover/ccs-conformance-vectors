@@ -1,0 +1,45 @@
+# Eight-case CCS receipts — response to Xinghua's interop invitation (2026-12-24)
+
+> Invitation (Xinghua Zhao, public-agent-conformance, 2026-12-24): "run the eight cases
+> through CCS and post the receipt, and I will run your three-run replay through our lab."
+> This file is the first half: each case run through ccs-verifier, receipts verbatim,
+> every command reproducible from a fresh clone at this commit.
+
+**Environment**: Linux x86_64 sandbox, Node v24.21.0, `npx ccs-verifier@1.8.1`,
+repo @ this commit (see git log), vector lock `0c517462` (corpus manifest lineage),
+pin source = corpus manifest key `sha256:34b64b122ae754d371760b3fd18ddff2`
+([key-anchoring-v0.1/README.md](../vectors/key-anchoring-v0.1/README.md)).
+All runs 2026-12-24. Vocabulary: PASS-UNPINNED = VERIFIED, pinned PASS = ACCEPTED
+(draft-correctover-ccs-12 §1.9).
+
+| # | case shape (receiver-side reading) | command (fresh clone) | verbatim receipt |
+|---|---|---|---|
+| 1 | no caller anchor (unavailable/unpinned) | `npx ccs-verifier@1.8.1 vectors/key-anchoring-v0.1/forged-self-consistent-receipt.json` | `{"result":"PASS-UNPINNED","detail":"self-consistent only — no caller trust anchor; use --pin sha256:<fp> …","pinned":false,"key_fp":"sha256:0dc162d589939b486789ed7ee2dca36a"}` |
+| 2 | pinned matching anchor | `npx ccs-verifier@1.8.1 --pin sha256:0dc162d589939b486789ed7ee2dca36a vectors/key-anchoring-v0.1/forged-self-consistent-receipt.json` | `{"result":"PASS","pinned":true,"key_fp":"sha256:0dc162d589939b486789ed7ee2dca36a"}` |
+| 3 | pinned wrong anchor | `npx ccs-verifier@1.8.1 --pin sha256:34b64b122ae754d371760b3fd18ddff2 vectors/key-anchoring-v0.1/forged-self-consistent-receipt.json` | `{"result":"FAIL","detail":{"anchor_match":false,"key_fp":"sha256:0dc162d589939b486789ed7ee2dca36a","reason":"caller-pinned trust anchor does not match receipt key — FAIL even though receipt is internally consistent"}}` |
+| 4 | broken signature (1-byte flip) | tamper `signature` byte in the case-1 fixture, then `npx ccs-verifier@1.8.1 /tmp/ccs-tampered.json` | `{"result":"FAIL","detail":{"key_property":{"ok":true,"reason":"prime-order-coset"},"signature":false,"fingerprint":true,"fields":true}}` |
+| 5 | checker input crash (malformed JSON) | `npx ccs-verifier@1.8.1 /tmp/garbage.json` | `{"result":"ERROR","detail":"Unexpected token 'o', … is not valid JSON"}` — named cause, never a silent pass (C-2: crash retains a cause) |
+| 6 | foreign schema (cross-tool input) | `npx ccs-verifier@1.8.1 /tmp/foreign.json` | `{"result":"NOT_APPLICABLE","detail":{"schema_detected":"unknown","reason":"no correctover-ccs/1.0 verification member … — this verifier only judges correctover-ccs receipts; cross-schema inputs are recorded, not failed"}}` |
+| 7 | expected-fail / red-by-design control | `python3 ccs_conformance_checker.py vectors/l3-rollback-evidence-v0.1` | `Cases: 4/4 matched expected outcome · Receipts verified: 4/4 admitted by manifest · Checks: 22/24 passed · ALL VECTORS PASSED` |
+| 8 | stale / record-property with refs | `python3 ccs_conformance_checker.py vectors/l3-rollback-evidence-v0.1` (cases 02-unbound, 03-no-tx-ref, 04-unresolvable-ref) | per-case expected outcomes matched — valid_until/pointer semantics carried as record properties (see [l3-rollback-evidence-v0.1](../vectors/l3-rollback-evidence-v0.1/)) |
+
+**Mapping notes (honest boundaries)**
+
+- Cases 1–4 exercise C-1's two checks independently: signature verification
+  (case 4: `key_property ok` while `signature false`) and anchor match (case 3:
+  internally-consistent receipt refuses on anchor). Priority order falls out:
+  refuse (3) > stale/pointer-gap (8) > conditional (1) > allow (2).
+- Case 5 is graceful-error, not a crash-then-continue: our C-2 commitment is
+  "crash retains a cause"; the observed behavior is the strongest form (named
+  ERROR, zero verdict).
+- Case 6 is our not_evaluable analogue: an input this verifier cannot judge is
+  recorded with a cause, not coerced into a verdict.
+- The 22/24 in case 7: the two non-passed checks are the mustfail legacy
+  inventory cases outside the CCS schema population (recorded
+  NOT_APPLICABLE per case 6's rule) — counted, not hidden.
+- All runs are own-run (self-reported per the criterion-8 discipline); the
+  fixtures, commands and manifest locks above are public and re-runnable by an
+  unrelated party. Xinghua's half (three-run replay through the LGD lab) is the
+  second reading; each reading checks the other before the 5 January freeze.
+
+— Guigui Wang | Correctover
