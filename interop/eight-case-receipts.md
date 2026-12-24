@@ -28,7 +28,7 @@ All runs 2026-12-24. Vocabulary: PASS-UNPINNED = VERIFIED, pinned PASS = ACCEPTE
 - Cases 1–4 exercise C-1's two checks independently: signature verification
   (case 4: `key_property ok` while `signature false`) and anchor match (case 3:
   internally-consistent receipt refuses on anchor). Priority order falls out:
-  refuse (3) > stale/pointer-gap (8) > conditional (1) > allow (2).
+  refuse (3) > reference-integrity (8) > conditional (1) > allow (2) — case 8 is a reference problem (wrong/missing/unresolvable), not age; the staleness slot stays proposed until an age fixture exists.
 - Case 5 is graceful-error, not a crash-then-continue: our C-2 commitment is
   "crash retains a cause"; the observed behavior is the strongest form (named
   ERROR, zero verdict).
