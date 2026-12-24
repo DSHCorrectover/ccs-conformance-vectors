@@ -1,8 +1,11 @@
-# v0.2 record structure: consolidation draft (DRAFT — 内部草稿，外发待主人批)
+# Proposal for v0.2 record structure (DRAFT — for the editors to decide)
 
-_依据：v0.1 dry-run（v01-dryrun-draft.md，own-run，2026-12-24）后的三方收敛讨论
-（W3C public-agent-conformance 线，2026-12-24：Roel Schuurkes、Uğur Seçginli、Guigui Wang）。
-本稿把三方意见折叠成可投票的结构条款；criterion-8 会（2026-01-07/08）前定稿。_
+> Label per Roel's framing (2026-12-24): this is a **proposal for v0.2, for Evgenii and
+> Sankalp to decide on as editors** — not the group's next version.
+>
+> 依据：v0.1 dry-run（v01-dryrun-draft.md，own-run，2026-12-24）后的多方收敛讨论
+> （W3C public-agent-conformance 线，2026-12-24：Roel Schuurkes、Uğur Seçginli、
+> Francesco Marinoni Moretto、Guigui Wang）。criterion-8 会（2026-01-07/08）前定稿。
 
 ## C-1（收敛版）：verifier-side pinning = 两个分离且 always declared 的检查
 
@@ -54,8 +57,24 @@ Uğur SCITT 跨实现跑（独立 Rust 实现、注册前建立的 test trust po
 - 所有收敛条款对 v0.1 文本（Sep/0087）为**结构提案**，需 CG 采纳程序确认，
   本稿不预设任何制度性背书。
 
+## Open point（Francesco Marinoni Moretto, 2026-12-24）：time-validity dimension
+
+C-1 的两检查不覆盖「被测对象事后改变」：record 写下时没人知道模型/agent 会不会变，
+只有读者能查。建议 record 增三个时间有效性字段（呼应 Dec/0054）：
+
+- `tested`: what was tested (subject + scope as of the run)
+- `tested_at`: when the result was produced
+- `valid_until`: explicit horizon after which the reader must re-verify
+  （无客观截止时写 `valid_until: not-establishe`，禁止静默省略）
+
+这与 VAR/1 annex 的 freshness qualification 词汇一致（见
+coreguard-global/CoreGuard docs/VAR1-REFERENCE-TRUST-AND-DECISIONS.md），
+且独立于 C-2 的 instrument-version：C-2 是仪器代际，本条是被测对象的时间有效性。
+
 ## 状态
 
 - [x] 三方意见折叠（本稿）
+- [x] Roel label 修正（editor-decision framing，2026-12-24）
+- [x] Francesco open point（time-validity 三字段，2026-12-24）
 - [ ] 列表反对窗口（2026-12-31 前）
 - [ ] criterion-8 会前定稿（2026-01-05 前冻结文本）
