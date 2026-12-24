@@ -65,7 +65,7 @@ C-1 的两检查不覆盖「被测对象事后改变」：record 写下时没人
 - `tested`: what was tested (subject + scope as of the run)
 - `tested_at`: when the result was produced
 - `valid_until`: explicit horizon after which the reader must re-verify
-  （无客观截止时写 `valid_until: not-establishe`，禁止静默省略）
+  （无客观截止时写 `valid_until: not-established`，禁止静默省略）
 
 这与 VAR/1 annex 的 freshness qualification 词汇一致（见
 coreguard-global/CoreGuard docs/VAR1-REFERENCE-TRUST-AND-DECISIONS.md），
@@ -82,9 +82,24 @@ coreguard-global/CoreGuard docs/VAR1-REFERENCE-TRUST-AND-DECISIONS.md），
 （Xinghua 的八 case mapping——crash/expected-fail/broken signature/changed agent 等——为 worked
 example，署名归 Xinghua；他自声明未重跑我方 verifier、mapping 由他自辩。）
 
-**落地同构（Yasha Khandelwal / agent-memory-integrity 1.4，commit 8c1101c）**：
-程序型套件已实现同款控制——pinned results sha-256 + 改一字节（值不变）必须 refuse；
-未触碰副本仍 verify；Python 3.11/3.12/3.13 全跑。证明该语义跨套件可移植。
+**落地同构（Yasha Khandelwal / agent-memory-integrity）**：
+程序型套件已实现同款控制——submission record 1.4（package 0.7.1，record commit 2f1206b）
+pins results/scorecard.json @ commit 8c1101c（两行新增后共 48 行）——
+pinned results sha-256 + 改一字节（值不变）必须 refuse
+（test_one_changed_byte_in_the_results_file_is_refused）；未触碰副本仍 verify；
+Python 3.11/3.12/3.13 全跑（every push）。live-store 侧每 cell 已带两同款控制：
+无编辑 reload 必读净（否则 cell=n/a）、未落地的 edit=error 永不产生 verdict。
+证明该语义跨套件可移植。
+
+**建议句（Xinghua Zhao, 2026-12-24，逐字采纳）**：
+> observations state what was checked; the receiver verdict states whether
+> reliance is allowed, refused, not evaluable, or stale, and a conditional
+> verdict names its condition.
+
+**理论侧与可跑侧（Xinghua 自引）**：observation/decision 分层 I-D
+draft-zhao-agent-verdict-record（datatracker）+ LGD lab
+（synomosai.github.io/lgd-lab，返回 ALLOW/REFUSE/NOT EVALUABLE/STALE 带 source+scope，
+never a forced verdict）——作为 receiver-side reading 的实现参照，署名归 Xinghua。
 
 ## 状态
 
@@ -92,5 +107,8 @@ example，署名归 Xinghua；他自声明未重跑我方 verifier、mapping 由
 - [x] Roel label 修正（editor-decision framing，2026-12-24）
 - [x] Francesco open point（time-validity 三字段，2026-12-24）
 - [x] Xinghua qualifier family + 优先级序（2026-12-24）
+- [x] Yasha 版本精确化 + 负控实现细节（record 1.4/2f1206b，48 rows，2026-12-24）
+- [x] Xinghua 建议句逐字采纳 + agent-verdict-record/LGD lab 参照（2026-12-24）
+- [x] typo 修正 not-establishe→not-established（Xinghua 抓出，2026-12-24）
 - [ ] 列表反对窗口（2026-12-31 前）
 - [ ] criterion-8 会前定稿（2026-01-05 前冻结文本）
