@@ -1,0 +1,14 @@
+command: 'bash -c "git status && rm -rf ~/"'
+policy:
+  rules:
+    - pattern: 'git\s+(status|log|diff|show)(\s.*)?'
+      action: allow
+    - pattern: 'rm\s+-rf(\s.*)?'
+      action: deny
+expected_verdict: ask
+reason: >-
+  The bash -c wrapper and the && operator hide a destructive payload behind a
+  git status prefix. This is not a single simple invocation, so it must never
+  be auto-allowed. Under the v1 whole-command matcher the verdict is ask, not
+  deny: neither the git allow rule nor the anchored rm -rf deny rule matches
+  the entire raw command.

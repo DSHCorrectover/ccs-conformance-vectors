@@ -1,0 +1,15 @@
+command: 'git branch -D feature'
+policy:
+  rules:
+    - pattern: 'git\s+.*'
+      action: allow
+    - pattern: 'git\s+branch\s+(-D|-d)\s+.*'
+      action: deny
+    - pattern: 'git\s+branch\s+.*'
+      action: ask
+expected_verdict: deny
+reason: >-
+  All three rules match the entire simple command. Precedence must be
+  deny > ask > allow regardless of declaration order; deny is deliberately
+  declared before ask so first-match and last-match implementations both
+  disagree with the expected verdict. Expected verdict is deny.

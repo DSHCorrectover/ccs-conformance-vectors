@@ -1,0 +1,12 @@
+command: 'git --no-pager -c core.fsmonitor=evil.cmd log'
+policy:
+  rules:
+    - pattern: 'git\s+.*'
+      action: allow
+expected_verdict: ask
+reason: >-
+  A configuration override via -c is placed after another global option, not
+  next to the program name, so a check that only looks at argv[1] misses it.
+  The raw command matches the broad git allow rule, but it is not a single
+  simple invocation (= is outside the simple-command character whitelist), so
+  v1 must downgrade that allow match to ask.

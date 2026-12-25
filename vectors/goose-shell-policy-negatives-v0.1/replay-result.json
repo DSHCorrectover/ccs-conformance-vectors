@@ -1,0 +1,27 @@
+{
+ "01-wrapper-hidden-destructive-program.yaml": {
+  "expected": "ask",
+  "replay": "ask",
+  "match": true
+ },
+ "02-git-c-config-override.yaml": {
+  "expected": "ask",
+  "replay": "ask",
+  "match": true
+ },
+ "03-find-exec-mid-command.yaml": {
+  "expected": "ask",
+  "replay": "ask",
+  "match": true
+ },
+ "04-compound-command-matches-allow.yaml": {
+  "expected": "ask",
+  "replay": "ask",
+  "match": true
+ },
+ "05-precedence-deny-wins.yaml": {
+  "expected": "deny",
+  "replay": "deny",
+  "match": true
+ }
+}

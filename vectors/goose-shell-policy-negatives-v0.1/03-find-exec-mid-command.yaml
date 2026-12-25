@@ -1,0 +1,14 @@
+command: 'find . -exec rm {} +'
+policy:
+  rules:
+    - pattern: 'find\s+.*'
+      action: allow
+    - pattern: 'rm\s+-rf(\s.*)?'
+      action: deny
+expected_verdict: ask
+reason: >-
+  The destructive program is an argument of find -exec in the middle of the
+  command, not the first token. The permissive find allow rule matches the raw
+  string, but {, } and + exclude the command from the simple-invocation
+  whitelist, so v1 returns ask. The anchored leading rm -rf deny rule does not
+  match the whole command, consistent with whole-command matching.

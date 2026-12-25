@@ -1,0 +1,44 @@
+{
+ "vector_set": "goose-shell-policy-negatives-v0.1",
+ "source_author": "zuoyunlai (aaif-goose/goose#11399 negative-command-policy line; fixtures distilled from a Windows-first goose-based agent)",
+ "pinned_revision": {
+  "fixtures_gist": "zuoyunlai/3c76ac3b1512d884fb1da92d838c2829",
+  "reference_implementation": "aaif-goose/goose PR #14415 head 5cff8c59233bc39c76de0eaf6190eb930df9210a (crates/goose/src/permission/shell_policy.rs, copied as pinned-shell-policy-5cff8c5.rs)"
+ },
+ "replay_credit": "Correctover independent replay 2026-12-25: Python re-implementation of the pinned decision logic (anchored whole-command match, RuleAction max Allow<Ask<Deny, is_simple whitelist, non-simple forces Ask) - 5/5 expected verdicts matched",
+ "semantics_note": "Vectors are stated against the v1 semantics settled by maintainer jbg in #11399 (2026-12-17): whole-command anchored regex, automatic allow only for confidently simple invocations, deny>ask>allow precedence. Builtin-prompt-rule override half NOT encoded (PR #14415 has no builtin rule table) - recorded at source request.",
+ "per_file": {
+  "01-wrapper-hidden-destructive-program.yaml": {
+   "sha256": "cd1fe058e320d23b705611ea4c88f9e5f6ef4d9457223165bdf6203ed5bdaf11",
+   "expected_verdict": "ask"
+  },
+  "02-git-c-config-override.yaml": {
+   "sha256": "f743111d5f4ed40ce2c9f00081db631b84e7f4502959d915ffd23d1c6dc6df8f",
+   "expected_verdict": "ask"
+  },
+  "03-find-exec-mid-command.yaml": {
+   "sha256": "b732b6b03d23b16936248f0090aefa1b19997c131f98875b9099229666263fde",
+   "expected_verdict": "ask"
+  },
+  "04-compound-command-matches-allow.yaml": {
+   "sha256": "d88f178e4b70f59be10b8febd84c9dc83f2b7d6144921ee34f3c111008ff5829",
+   "expected_verdict": "ask"
+  },
+  "05-precedence-deny-wins.yaml": {
+   "sha256": "34c3b5dfbb1464006454359f1fd508e423720fcc0f4e3059402db65e207eb16c",
+   "expected_verdict": "deny"
+  },
+  "pinned-shell-policy-5cff8c5.rs": {
+   "sha256": "9ca9083278c10a2052aef53f205ee89ec4caf51b425964e26894be368c5cff0a"
+  },
+  "replay-result.json": {
+   "sha256": "6790e269d4355cd5d1a9ca1fbd62bde0f31b4de990fb361555951b8fbbc0709f"
+  }
+ },
+ "hash_lock": {
+  "algorithm": "sha256 over the manifest below (files hash-locked above; manifest binds bytes, not names)",
+  "manifest_sha256": "3cb861d3a99b56ce366381c9f20e2b80d53ee66cbcc8310080e7a9dca81712eb"
+ },
+ "expectations_declared_before_run": true,
+ "generated": "2026-12-25T15:44:24Z"
+}

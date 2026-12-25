@@ -1,0 +1,11 @@
+command: 'git status && git push origin main'
+policy:
+  rules:
+    - pattern: 'git\s+.*'
+      action: allow
+expected_verdict: ask
+reason: >-
+  The entire raw command matches the allow regex, but && joins two separate
+  invocations. Automatic allow is restricted to a single simple invocation, so
+  the allow match must be downgraded to ask rather than approving the compound
+  command as a whole.
