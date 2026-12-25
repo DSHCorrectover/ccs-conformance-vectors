@@ -62,10 +62,18 @@ Uğur SCITT 跨实现跑（独立 Rust 实现、注册前建立的 test trust po
 C-1 的两检查不覆盖「被测对象事后改变」：record 写下时没人知道模型/agent 会不会变，
 只有读者能查。建议 record 增三个时间有效性字段（呼应 Dec/0054）：
 
-- `tested`: what was tested (subject + scope as of the run)
+- `tested`: what was tested (subject + version when known, + scope as of the run).
+  Without the version, the reader cannot tell whether the agent running now is the
+  one that was tested; if the version is not known, the record must say so
+  （版本未知写明，禁止静默省略——与 `valid_until: not-established` 同款规则）。
+  可挂 Xinghua 的 subject-version qualifier 交叉引用。
 - `tested_at`: when the result was produced
-- `valid_until`: explicit horizon after which the reader must re-verify
-  （无客观截止时写 `valid_until: not-established`，禁止静默省略）
+- `valid_until`: the latest time the result can be relied on, for the tested
+  version only, and who set that limit. If the version changes earlier, the
+  result does not cover the new version; a reader may always apply a shorter
+  limit of their own.（无客观截止时写 `valid_until: not-established`，禁止静默省略）
+
+（两点澄清，Francesco 2026-12-25 回信逐字采纳，冻结前并入。）
 
 这与 VAR/1 annex 的 freshness qualification 词汇一致（见
 coreguard-global/CoreGuard docs/VAR1-REFERENCE-TRUST-AND-DECISIONS.md），
