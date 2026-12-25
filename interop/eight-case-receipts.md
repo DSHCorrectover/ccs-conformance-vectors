@@ -27,16 +27,25 @@ All runs 2026-12-24. Vocabulary: PASS-UNPINNED = VERIFIED, pinned PASS = ACCEPTE
 
 - Cases 1–4 exercise C-1's two checks independently: signature verification
   (case 4: `key_property ok` while `signature false`) and anchor match (case 3:
-  internally-consistent receipt refuses on anchor). Priority order falls out:
-  refuse (3) > reference-integrity (8) > conditional (1) > allow (2) — case 8 is a reference problem (wrong/missing/unresolvable), not age; the staleness slot stays proposed until an age fixture exists.
+  internally-consistent receipt refuses on anchor). **Proposed priority** (derived
+  from these eight cases only, not asserted as a derived invariant; it stands or
+  falls with the compound fixture, which is a required acceptance fixture for the
+  v0.2 valid_until implementation): refuse (3) > reference-integrity (8) >
+  conditional (1) > allow (2) — case 8 is a reference problem
+  (wrong/missing/unresolvable), not age; the staleness slot stays proposed until
+  an age fixture exists.
 - Case 5 is graceful-error, not a crash-then-continue: our C-2 commitment is
   "crash retains a cause"; the observed behavior is the strongest form (named
   ERROR, zero verdict).
 - Case 6 is our not_evaluable analogue: an input this verifier cannot judge is
   recorded with a cause, not coerced into a verdict.
-- The 22/24 in case 7: the two non-passed checks are the mustfail legacy
-  inventory cases outside the CCS schema population (recorded
-  NOT_APPLICABLE per case 6's rule) — counted, not hidden.
+- The 22/24 in case 7: the two non-passed checks are, verbatim,
+  `binding:target-receipt-ref` (case 02-rollback-unbound, wrong reference:
+  declared sha256:0000… vs computed sha256:2e10…) and
+  `failclosed:rollback-tx-ref` (case 03-rollback-no-tx-ref, missing reference:
+  executed decision without rollback_tx_ref). Both are expected-fail inventory
+  rows outside the CCS schema population (recorded NOT_APPLICABLE per case 6's
+  rule) — counted, not hidden.
 - **Roel's three review points (12-24) folded**: case 2 replaced with a genuine
   corpus-key-signed receipt ([genuine-allow-v0.1](../vectors/genuine-allow-v0.1/)) —
   the original forged-self-pinned run is kept as an appendix note only (pin
