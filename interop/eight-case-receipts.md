@@ -58,6 +58,11 @@ All runs 2026-12-24. Vocabulary: PASS-UNPINNED = VERIFIED, pinned PASS = ACCEPTE
 - All runs are own-run (self-reported per the criterion-8 discipline); the
   fixtures, commands and manifest locks above are public and re-runnable by an
   unrelated party. Xinghua's half (three-run replay through the LGD lab) is the
+- **Raw per-case outputs (2026-12-26)**: the weakest cell Xinghua's 12-24 receiver-side
+  report named (cases 7/8 recorded as summary receipts, not raw per-case output) is
+  closed — full stdout of the case 7/8 checker run and the case 2/3 verifier runs is
+  committed at [eight-case-raw-outputs/](eight-case-raw-outputs/) with per-file sha256
+  in its manifest.json; outcomes byte-equivalent to the runs below.
   second reading; each reading checks the other before the 5 January freeze.
 
 **Raw run log — cases 7 & 8 (closing the weakest cell)**

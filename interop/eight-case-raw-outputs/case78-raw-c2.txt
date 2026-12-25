@@ -1,0 +1,3 @@
+npm warn exec The following package was not found and will be installed: ccs-verifier@1.8.1
+{"file":"dataset-receipt-ccs.json","result":"PASS","detail":null,"type":"dataset-integrity-receipt","pinned":true,"key_fp":"sha256:34b64b122ae754d371760b3fd18ddff2"}
+1 passed, 0 unpinned-pass, 0 failed, 0 not-applicable

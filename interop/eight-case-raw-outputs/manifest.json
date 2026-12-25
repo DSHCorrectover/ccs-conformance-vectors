@@ -1,0 +1,15 @@
+{
+ "purpose": "raw per-case outputs closing the weakest cell (case 7/8 summary-only) named in Xinghua's 2026-12-24 receiver-side report; complements interop/eight-case-receipts.md",
+ "runs": {
+  "case78-raw-l3.txt": "case 7 + case 8: python3 ccs_conformance_checker.py vectors/l3-rollback-evidence-v0.1 (full stdout incl. per-case lines and the two expected-fail check details)",
+  "case78-raw-c2.txt": "case 2: npx ccs-verifier@1.8.1 --pin sha256:34b64b122ae754d371760b3fd18ddff2 vectors/genuine-allow-v0.1/dataset-receipt-ccs.json (full stdout)",
+  "case78-raw-c3.txt": "case 3: npx ccs-verifier@1.8.1 --pin sha256:34b64b122ae754d371760b3fd18ddff2 vectors/key-anchoring-v0.1/forged-self-consistent-receipt.json (full stdout)"
+ },
+ "environment": "Linux x86_64 sandbox, Node v24.21.0, ccs-verifier@1.8.1, rerun 2026-12-26 (byte-equivalent outcomes to the 2026-12-24 runs recorded in eight-case-receipts.md)",
+ "per_file_sha256": {
+  "case78-raw-c2.txt": "65a2ebb4a0fb2aaea9a6a6927692b31479ddf99b1847624f99a6b6804696658a",
+  "case78-raw-c3.txt": "7bcf63d29eab7b4b285c1ba45b611f8f2a74de01efc754adf12372c6271e89d3",
+  "case78-raw-l3.txt": "337bbd5fb575840729ea719777c90bb674bb2741b9c2d2d92a452f56ebd8758f"
+ },
+ "generated": "2026-12-25T16:21:29Z"
+}

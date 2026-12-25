@@ -1,0 +1,2 @@
+{"file":"forged-self-consistent-receipt.json","result":"FAIL","detail":{"anchor_match":false,"key_fp":"sha256:0dc162d589939b486789ed7ee2dca36a","reason":"caller-pinned trust anchor does not match receipt key — FAIL even though receipt is internally consistent"},"type":"dataset-integrity-receipt"}
+0 passed, 0 unpinned-pass, 1 failed, 0 not-applicable
