@@ -1,5 +1,13 @@
 # CCS Conformance Vectors
 
+## The gap this repository addresses
+
+Your existing MCP / agent control plane already handles authentication and policy. What is still missing: **proof that a specific tool call stayed within the authorization that was actually granted**, and that a third party can re-verify that decision offline without trusting any console. This repository provides one concrete, reproducible piece of that evidence layer.
+
+→ [**First-customer pilot — request via issue**](https://github.com/DSHCorrectover/correctover-scan/issues/new?template=pilot-request.yml) · [Pilot spec](https://github.com/DSHCorrectover/agent-audit/blob/main/PILOT.md) · [Engagement details](https://dshcorrectover.github.io/correctover-recovery-admission/services.html)
+
+
+
 
 [![CC](https://img.shields.io/badge/License-CC0%201.0-lightgrey.svg)](LICENSE)
 [![Rekor anchored](https://img.shields.io/badge/Rekor%20anchored-logIndex%202697248662-1455A3)](https://search.sigstore.dev/?logIndex=2697248662)
