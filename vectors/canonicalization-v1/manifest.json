@@ -10,13 +10,13 @@
   "signature_encoding": "raw 64-byte Ed25519 in signature.sig files",
   "determinism": "All inputs, canonical bytes, signatures and pins are produced deterministically; re-running the generator yields identical file bytes.",
   "files": {
-    "README.md": "bc6077dfe8c8083683a663076fc7eb614a785e6b9b306cf00a167113d023649e",
+    "README.md": "0173c153cb599bd8a05e4fa104f01300762449714195df7ff4935add7ad4555f",
     "negzero/README.md": "ffce8d7d709d42334ee928484397c665350f4ad0c34b6144edbebfe730f0c0df",
-    "negzero/canonical.jcs": "157e197979b3c77179009f0861fa10c8ecddc034ab18b4ed06847227f4823287",
+    "negzero/canonical.jcs": "c82eac97ef55b2f05b20616da2e88f9459043ceb8aee7715dba4c730c3abd278",
     "negzero/confusion-string-as-number.json": "cfbad07b1e2b53a78a1ba66bb31fa4fb5054786defae4f0adcdb329dd15bbb03",
     "negzero/confusion-types-swapped.json": "d884405a99c4d7c4ff9ba2424f6e05b3999f48a9ffcb9b36b9dafbd41cd07e44",
     "negzero/expected.json": "13b9551930693da9a6a4503afe56ff66a7ddeb2a781e3795f9c2c88c9e32b644",
-    "negzero/input.json": "1aa8c6061a7ee3488f9ef8d63fbbdaace07a2fed2e76f3816409a7575c517069",
+    "negzero/input.json": "dd87d368d7bc2ce4e1f3df6b3c3e5b46c28e732cb4a86aaf9edf0aff1e9a51fb",
     "negzero/negative-signature.sig": "b82323efc0fccd66162fa96a852210621f9edfcd757a793450806f806dc2517a",
     "negzero/rejected-literal.json": "dc67e8bd73223949d550892a03ff5f44aec87a9adff54105af914194ce2cf02e",
     "negzero/signature.sig": "239b530ce7aebb187ca669cdcecd78742c146503caa5a05051117456f2e0d7aa",
@@ -25,6 +25,19 @@
     "pluszero/confusion-string-as-number.json": "cfbad07b1e2b53a78a1ba66bb31fa4fb5054786defae4f0adcdb329dd15bbb03",
     "pluszero/expected.json": "9a71f0365ce98c1fb33e1c40bc2c9101175ff583d04792729fd8b5600a8c072e",
     "pluszero/input.json": "9dd85d4aa4cbb4a58682a11ee7d6d9054d6ed951224b7aac4d4cf014331e7ad2",
-    "pluszero/signature.sig": "8f491b75dbbe28571507a65760d2710beeb942088ffdd80a8a85c3a117fe5d80"
+    "pluszero/signature.sig": "8f491b75dbbe28571507a65760d2710beeb942088ffdd80a8a85c3a117fe5d80",
+    "nonascii/input.json": "0a92081f3f7cd3b898f9b25ff7fc4c564e2d74c9fbc60425d6c76755931954d2",
+    "nonascii/canonical.jcs": "82c1a6c57c42aaae624f6001ff72f6cda7ae78a127da0fc3c2b4e1d02c0823eb",
+    "nonascii/sha256.txt": "5109114a3e7665b65baa95471c276ffb56d3a74f17e553e70d0821f6d89c3bea",
+    "bignum/input.json": "1fba3fffcf24126c6311d167941ad46edff1078cc8381c253f4c77558844fc4f",
+    "bignum/canonical.jcs": "66c87d9cb3014e05a11baa97df62282d89d425f22ee15816577c84534e2ef1bb",
+    "bignum/sha256.txt": "0064e305154b6878a0db833bf3bef64ae56883878cc813744b5d2c4d188d47ed",
+    "tiny/input.json": "7cfac5f79cf2a6becb6bde1a6bad6e43e33658ac350f4662f7bd07bac0508b47",
+    "tiny/canonical.jcs": "cf4df7d2834198d284947133d3ec7a66f3d94e8d447cac6a0783324211b36d43",
+    "tiny/sha256.txt": "29bee7326a9ee77ad72d6898abcfb152561c72c2ec762ddbd9d2d1916e7c12b3",
+    "negzero/sha256.txt": "b4257ec95617eb0857f088c818833e729787afb73d8182a6d802b05279ae1eac",
+    "keyorder/input.json": "e773725c47b50e6e6ff508a9d689638ee6608ea3c57525df39c4c872a8f4db2e",
+    "keyorder/canonical.jcs": "35edba784abab118a623ba8e08b458c454e8d7ff90ca5729c9d5d389ab736348",
+    "keyorder/sha256.txt": "1e42f30883372846b18d2fcc2d7f85ad9ddae9993e747c527f07bb10a501728b"
   }
 }
