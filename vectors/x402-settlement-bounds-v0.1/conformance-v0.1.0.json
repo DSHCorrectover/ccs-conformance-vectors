@@ -1,0 +1,135 @@
+{
+  "schema": "biu-x402-conformance-fixtures/v1",
+  "implementation": {
+    "name": "x402-settlement-verifier",
+    "repo": "https://github.com/biubrave/x402-settlement-verifier",
+    "tag": "v0.1.0",
+    "tagObject": "7bc0274",
+    "commit": "e6262340fae2",
+    "stagingBuildId": "efff08fb-34bf-4b95-8ebd-6d0fa6939545",
+    "attribution": "biubrave"
+  },
+  "provenance": {
+    "network": "eip155:84532",
+    "chainId": 84532,
+    "sourceType": "real-base-sepolia-finalized-receipt",
+    "transaction": "0x6bfdb4197b545999a38e90e02370c69d85d351f2e6fb558a0cc9a4e3c7336eec",
+    "blockNumber": "0x48c509c",
+    "blockNumberDec": "76304540",
+    "blockHash": "0x908a847a45bc1a8e3ac3c39ab28f9d434fbda37c3a4a04fc4d9874047adf9c9b",
+    "blockTimestamp": "0x6b2e1778",
+    "blockTimestampDec": "1798182776",
+    "finalizedBlock": "0x48c53ff",
+    "finalizedBlockDec": "76305407",
+    "usdcContract": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+    "authorizationUsedEventId": "0x6bfdb4197b545999a38e90e02370c69d85d351f2e6fb558a0cc9a4e3c7336eec#0x24",
+    "transferEventId": "0x6bfdb4197b545999a38e90e02370c69d85d351f2e6fb558a0cc9a4e3c7336eec#0x25"
+  },
+  "rpcSnapshot": {
+    "providers": [
+      "https://sepolia.base.org",
+      "https://base-sepolia-rpc.publicnode.com"
+    ],
+    "eth_chainId": "0x14a34",
+    "eth_getTransactionByHash": {
+      "hash": "0x6bfdb4197b545999a38e90e02370c69d85d351f2e6fb558a0cc9a4e3c7336eec",
+      "blockHash": "0x908a847a45bc1a8e3ac3c39ab28f9d434fbda37c3a4a04fc4d9874047adf9c9b",
+      "blockNumber": "0x48c509c"
+    },
+    "eth_getTransactionReceipt": {
+      "transactionHash": "0x6bfdb4197b545999a38e90e02370c69d85d351f2e6fb558a0cc9a4e3c7336eec",
+      "blockHash": "0x908a847a45bc1a8e3ac3c39ab28f9d434fbda37c3a4a04fc4d9874047adf9c9b",
+      "blockNumber": "0x48c509c",
+      "status": "0x1",
+      "logs": [
+        {
+          "address": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+          "topics": [
+            "0x98de503528ee59b575ef0c0a2576a82497bfc029a5685b209e9ec333479b10a5",
+            "0x0000000000000000000000005c2ff2126359b7acdd73b49b744508d4672875af",
+            "0x5407983eab22706a4724b8e9b1eae89225404a3fb2f39eb1b169aa2833502863"
+          ],
+          "data": "0x",
+          "blockHash": "0x908a847a45bc1a8e3ac3c39ab28f9d434fbda37c3a4a04fc4d9874047adf9c9b",
+          "blockNumber": "0x48c509c",
+          "transactionHash": "0x6bfdb4197b545999a38e90e02370c69d85d351f2e6fb558a0cc9a4e3c7336eec",
+          "logIndex": "0x24",
+          "removed": false
+        },
+        {
+          "address": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x0000000000000000000000005c2ff2126359b7acdd73b49b744508d4672875af",
+            "0x000000000000000000000000000000000000000000000000000000000000dead"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000003e8",
+          "blockHash": "0x908a847a45bc1a8e3ac3c39ab28f9d434fbda37c3a4a04fc4d9874047adf9c9b",
+          "blockNumber": "0x48c509c",
+          "transactionHash": "0x6bfdb4197b545999a38e90e02370c69d85d351f2e6fb558a0cc9a4e3c7336eec",
+          "logIndex": "0x25",
+          "removed": false
+        }
+      ]
+    },
+    "eth_getBlockByNumber_tx": {
+      "hash": "0x908a847a45bc1a8e3ac3c39ab28f9d434fbda37c3a4a04fc4d9874047adf9c9b",
+      "number": "0x48c509c",
+      "timestamp": "0x6b2e1778"
+    },
+    "eth_getBlockByNumber_finalized": {
+      "number": "0x48c53ff"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "biu-v0.1.0-settled-bound-by-authorization",
+      "branch": "settled[boundBy=authorization]",
+      "description": "Finalized Circle USDC transfer matched by exact amount AND unique EIP-3009 AuthorizationUsed(authorizer, nonce) event (logIndex 0x24) from the transfer sender.",
+      "input": {
+        "transaction": "0x6bfdb4197b545999a38e90e02370c69d85d351f2e6fb558a0cc9a4e3c7336eec",
+        "expected": {
+          "network": "eip155:84532",
+          "payTo": "0x000000000000000000000000000000000000dEaD",
+          "amount": "1000",
+          "payer": "0x5c2ff2126359b7acdd73b49b744508d4672875af",
+          "authorizationNonce": "0x5407983eab22706a4724b8e9b1eae89225404a3fb2f39eb1b169aa2833502863"
+        }
+      },
+      "expectedOutcome": {
+        "verdict": "settled",
+        "boundBy": "authorization",
+        "facilitatorClaimContradicted": false,
+        "authorizationUsedLogIndex": "0x24",
+        "transferLogIndex": "0x25",
+        "amount": "1000",
+        "from": "0x5c2ff2126359b7acdd73b49b744508d4672875af",
+        "to": "0x000000000000000000000000000000000000dead",
+        "finalizedHeight": "76305407"
+      }
+    },
+    {
+      "id": "biu-v0.1.0-settled-bound-by-amount-only",
+      "branch": "settled[boundBy=amount-only]",
+      "description": "Finalized Circle USDC transfer matched by exact amount (1000 atomic units) without an EIP-3009 authorizationNonce; self-identifies the weaker branch via boundBy=amount-only.",
+      "input": {
+        "transaction": "0x6bfdb4197b545999a38e90e02370c69d85d351f2e6fb558a0cc9a4e3c7336eec",
+        "expected": {
+          "network": "eip155:84532",
+          "payTo": "0x000000000000000000000000000000000000dEaD",
+          "amount": "1000"
+        }
+      },
+      "expectedOutcome": {
+        "verdict": "settled",
+        "boundBy": "amount-only",
+        "facilitatorClaimContradicted": false,
+        "transferLogIndex": "0x25",
+        "amount": "1000",
+        "from": "0x5c2ff2126359b7acdd73b49b744508d4672875af",
+        "to": "0x000000000000000000000000000000000000dead",
+        "finalizedHeight": "76305407"
+      }
+    }
+  ]
+}
