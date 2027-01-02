@@ -27,10 +27,17 @@ Expected: exit 0, 8/8 provenance self-consistency PASS, both branches MATCH agai
 declared `expectedOutcome`, double-run byte-identical. Reference run digest:
 `0c011684bf1a89ca4eeabcd692dc4c1237a9471b1d6a9f47cbb5bd9dd9c9689a`.
 
-**Online, upstream public API** (as first performed in
-[biubrave/x402-settlement-verifier#5](https://github.com/biubrave/x402-settlement-verifier/issues/5)):
-`POST https://api.444.loc.cc/v1/x402/verify` with each fixture's `input.expected` + `input.transaction`
-flattened into the request body. Expected: `verdict: "settled"` with the branch's `boundBy` on both.
+**Online, upstream canonical free API** (per the upstream comment of 2026-12-31 on
+[biubrave/x402-settlement-verifier#5](https://github.com/biubrave/x402-settlement-verifier/issues/5);
+the earlier `api.444.loc.cc` host we used on 2026-12-31 is superseded):
+`POST https://api.usebiu.com/v1/x402/verify` with each fixture's `input.expected` flattened and
+`input.transaction` added. Replay 2027-01-02 (10:39 UTC, single machine, `curl`, HTTP 200 on both):
+`verdict: "settled"`, `boundBy` `authorization` / `amount-only` as declared, `facilitatorClaimContradicted: false`,
+`evidence.logIndex 0x25`, `amount 1000`, `from`/`to` as declared. Two limits read from the response, not
+assumed: the HTTP evidence does not carry `authorizationUsedLogIndex` (the fixture's `0x24` is not
+observable through this endpoint), and `evidence.finalizedHeight` is the live finalized head
+(`79816239` at replay time), not the fixture's snapshot value `76305407`. `fundsMoved: false` on both
+calls describes the verification call (no funds moved by the API), per the upstream field-semantics note.
 
 ## Pinned revision
 

@@ -2,7 +2,7 @@
  "canonicalization": "byte_construction=path+NUL+hex sha256+LF (sorted concat)",
  "description": "Two-branch settlement-verdict fixture pair from biubrave x402-settlement-verifier (x402 settlement verification): one finalized Circle USDC transfer on Base Sepolia (eip155:84532), verified at two depths - boundBy=authorization (EIP-3009 AuthorizationUsed nonce binding) vs boundBy=amount-only (amount match only). Both branches expect verdict=settled; the pair demonstrates same-transaction/different-claim-strength as a cross-verifier divergence baseline.",
  "files": {
-  "README.md": "c56a905a7498d970c54c328f81fdbb4463f4d5f84116ee0b8940d1bfe6b708a6",
+  "README.md": "33edc588025645e432a14898c9d707352eed97cd5f8fc7e07c6977992dfecf6f",
   "conformance-v0.1.0.json": "738881222a8f34b146138180c7827c14208c047417430b6d228a4e8bc19c5972",
   "replay_stdlib.py": "4cfcc3d9963ce8da159adaeea8d19908f7fe779eed350d644ffb6d7f9397d39b"
  },
